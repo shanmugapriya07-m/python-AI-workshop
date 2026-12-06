@@ -1,0 +1,22 @@
+[
+  {
+    "ticket_id": "T01",
+    "predicted_category": "Login Issue"
+  },
+  {
+    "ticket_id": "T02",
+    "predicted_category": "Payment Issue"
+  },
+  {
+    "ticket_id": "T03",
+    "predicted_category": "Technical Issue"
+  },
+  {
+    "ticket_id": "T04",
+    "predicted_category": "Refund/Replacement"
+  },
+  {
+    "ticket_id": "T05",
+    "predicted_category": "Account Support"
+  }
+]
