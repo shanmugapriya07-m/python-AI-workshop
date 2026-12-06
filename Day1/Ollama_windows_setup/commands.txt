@@ -1,0 +1,32 @@
+# Ollama Windows Setup - Commands
+
+# Check Ollama version
+ollama --version
+
+# Check Ollama service
+Invoke-RestMethod -Uri "http://localhost:11434"
+
+# Run Llama 3.2
+ollama run llama3.2
+
+# Run a single prompt
+ollama run llama3.2 "Write a short Python function to check if a number is prime."
+
+# Check downloaded models
+ollama list
+
+# REST API test
+$body = @{
+    model = "llama3.2"
+    messages = @(
+        @{
+            role = "user"
+            content = "Give me two tips for writing clean code."
+        }
+    )
+    stream = $false
+} | ConvertTo-Json -Depth 3
+
+$response = Invoke-RestMethod -Uri "http://localhost:11434/api/chat" -Method Post -Body $body -ContentType "application/json"
+
+$response.message.content
