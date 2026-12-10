@@ -1,6 +1,6 @@
 # AI & LLM Training Exercises
 
-This repository contains the practical exercises completed during Day 01, Day 02, and Day 03 of AI & LLM Training. It covers Python environment setup, Groq API integration, local LLM execution using Ollama, support-ticket classification, prompt engineering, JSON output evaluation, and Retrieval-Augmented Generation (RAG).
+This repository contains the practical exercises completed during Day 01, Day 02, Day 03, and Day 04 of AI & LLM Training. It covers Python environment setup, Groq API integration, local LLM execution using Ollama, support-ticket classification, prompt engineering, JSON output evaluation, Retrieval-Augmented Generation (RAG), Tool Calling, and Model Context Protocol (MCP).
 
 ## Repository Structure
 
@@ -31,8 +31,11 @@ python-AI-workshop/
 │   │
 │   └── 04_Final-Report.md
 │
-└── Day3/
-    └── sessions_3_rag.ipynb
+├── Day3/
+│   └── sessions_3_rag.ipynb
+│
+└── Day4/
+    └── session_4_tool_calling_model_context_protocol.ipynb
 ```
 
 ---
@@ -162,6 +165,64 @@ Gained practical experience in document chunking, text embeddings, keyword-based
 
 ---
 
+# DAY 04 – Tool Calling & Model Context Protocol (MCP)
+
+This day focuses on understanding how Large Language Models (LLMs) interact with external tools using Tool Calling and the Model Context Protocol (MCP).
+
+## 1. Direct Function Calling
+- Defined Python functions for checking refund status, checking account status, and unlocking customer accounts.
+- Created tool definitions and argument schemas.
+- Practiced parsing and validating model-generated tool requests.
+- Executed Python functions through the host application.
+- Observed how tool results are returned to the LLM.
+
+## 2. MCP Server and Client
+- Created an MCP server named `AcmeCloud`.
+- Registered customer-support tools on the MCP server.
+- Established a connection between the MCP client and server.
+- Discovered available tools and their argument schemas.
+- Invoked MCP tools directly without using an LLM.
+
+## 3. LLM with MCP Integration
+- Connected the LLM assistant with dynamically discovered MCP tools.
+- Reused the existing assistant orchestration.
+- Executed tool requests through the MCP client.
+- Compared direct function calling with MCP-based tool execution.
+
+## 4. MCP Resources and Prompts
+- Discovered available MCP resources.
+- Read support contact information using a resource URI.
+- Discovered reusable prompt templates.
+- Retrieved a support-reply prompt from the MCP server.
+
+## 5. Tool Authorization and Validation
+- Tested the difference between tool discovery and execution authorization.
+- Implemented a read-only permission policy.
+- Tested host-side denial of unauthorized account-unlocking operations.
+- Checked error handling for unknown refund and customer IDs.
+
+## 6. Student Lab
+- Extended the assistant by registering the account-status tool.
+- Tested account status for different customer IDs.
+- Compared successful tool execution with failed requests.
+- Observed how the host handles unauthorized operations.
+
+## Technologies Used
+- Python
+- Google Colab / Jupyter Notebook
+- Qwen 2.5 Instruct
+- Hugging Face Transformers
+- PyTorch
+- Model Context Protocol (MCP)
+- JSON Schema
+- Tool Calling
+
+## Learning Outcome
+
+Gained practical experience in direct function calling, MCP server and client communication, dynamic tool discovery, resource and prompt handling, tool execution, schema validation, and host-side authorization.
+
+---
+
 # Overall Learning Outcome
 
 Developed practical knowledge of Artificial Intelligence and Large Language Models through:
@@ -174,5 +235,8 @@ Developed practical knowledge of Artificial Intelligence and Large Language Mode
 - Document chunking and text embeddings.
 - Keyword Retrieval and Vector Search.
 - Retrieval-Augmented Generation (RAG) implementation and evaluation.
+- Direct function calling and tool execution.
+- MCP server and client communication.
+- Dynamic tool discovery and host-side authorization.
 
-**This repository demonstrates hands-on learning and practical experimentation with AI, LLMs, prompt engineering, and RAG techniques.**
+**This repository demonstrates hands-on practice with AI applications, Large Language Models, prompt engineering, retrieval systems, and tool integration.**
